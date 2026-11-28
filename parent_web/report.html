@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Báo cáo thời gian dùng máy</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen">
+<main class="max-w-3xl mx-auto p-4 space-y-4">
+  <h1 class="text-xl font-bold">📊 Báo cáo thời gian dùng máy</h1>
+  <p class="text-sm text-slate-600">Trang này dành cho cả bố mẹ và con. Hệ thống <b>chỉ</b> đếm tổng thời lượng theo nhóm ứng dụng — không chụp màn hình,
+    không ghi phím, không lưu trang web đã xem. Dữ liệu tự xóa sau 90 ngày.</p>
+  <div class="text-sm">Khoảng thời gian: <select id="days" class="border rounded px-2 py-1"><option value="7">7 ngày</option><option value="30">30 ngày</option></select>
+    <span id="err" class="text-red-600 ml-2"></span></div>
+  <div class="grid sm:grid-cols-2 gap-4">
+    <div class="bg-white rounded-xl shadow p-4"><h2 class="font-semibold mb-2">Top ứng dụng</h2><ul id="top" class="space-y-2 text-sm"></ul></div>
+    <div class="bg-white rounded-xl shadow p-4"><h2 class="font-semibold mb-2">Tỷ lệ theo nhóm</h2><div class="h-56"><canvas id="pie"></canvas></div></div>
+  </div>
+</main>
+<script>
+const CAT = { study: 'Học tập', leisure: 'Giải trí', game: 'Game' }, COL = { study: '#10b981', leisure: '#f59e0b', game: '#ef4444' };
+const q = new URLSearchParams(location.search);
+if (q.get('key')) { sessionStorage.setItem('nbdh_key', q.get('key')); history.replaceState(null, '', location.pathname); }
+const KEY = sessionStorage.getItem('nbdh_key') || '';
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let chart;
+async function load() {
+  const r = await fetch('/api/reports?days=' + document.getElementById('days').value, { headers: { 'X-Api-Key': KEY } });
+  if (!r.ok) { document.getElementById('err').textContent = 'Không có quyền xem (thiếu khóa).'; return; }
+  const d = await r.json(), max = Math.max(1, ...d.topApps.map((a) => a.minutes));
+  document.getElementById('top').innerHTML = d.topApps.map((a) => `<li><div class="flex justify-between"><span>${esc(a.app)} <span class="text-xs text-slate-500">(${CAT[a.category] || ''})</span></span><span>${a.minutes} phút</span></div>
+    <div class="h-2 bg-slate-200 rounded"><div class="h-2 rounded" style="width:${a.minutes * 100 / max}%;background:${COL[a.category] || '#6366f1'}"></div></div></li>`).join('') || '<li class="text-slate-500">Chưa có dữ liệu.</li>';
+  const data = { labels: d.categories.map((c) => `${CAT[c.category]} (${c.percent}%)`), datasets: [{ data: d.categories.map((c) => c.minutes), backgroundColor: d.categories.map((c) => COL[c.category]) }] };
+  if (!chart) chart = new Chart(document.getElementById('pie'), { type: 'doughnut', data, options: { maintainAspectRatio: false } }); else { chart.data = data; chart.update(); }
+}
+document.getElementById('days').onchange = load; load(); setInterval(load, 15000);
+</script>
+</body>
+</html>

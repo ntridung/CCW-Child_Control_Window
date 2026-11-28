@@ -1,0 +1,3 @@
+/home/donosama/CODE/MMT/nguoi-ban-dong-hanh/agent_windows/build-mingw/CMakeFiles/ChildAgent.dir
+/home/donosama/CODE/MMT/nguoi-ban-dong-hanh/agent_windows/build-mingw/CMakeFiles/edit_cache.dir
+/home/donosama/CODE/MMT/nguoi-ban-dong-hanh/agent_windows/build-mingw/CMakeFiles/rebuild_cache.dir

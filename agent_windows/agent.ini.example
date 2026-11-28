@@ -1,0 +1,5 @@
+; Cấu hình Child Agent - đặt cùng thư mục với ChildAgent.exe
+; server: địa chỉ Sync Server trong mạng LAN
+; key:    NBDH_AGENT_KEY đã đặt khi chạy server
+server=http://192.168.1.10:8080
+key=agent-secret

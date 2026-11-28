@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/donosama/CODE/MMT/nguoi-ban-dong-hanh/agent_windows/build-mingw/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

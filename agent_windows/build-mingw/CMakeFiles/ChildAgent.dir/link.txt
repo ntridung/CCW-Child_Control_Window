@@ -1,0 +1,3 @@
+/usr/bin/cmake -E rm -f CMakeFiles/ChildAgent.dir/objects.a
+/usr/bin/x86_64-w64-mingw32-ar qc CMakeFiles/ChildAgent.dir/objects.a @CMakeFiles/ChildAgent.dir/objects1.rsp
+/usr/bin/x86_64-w64-mingw32-g++ -O3 -DNDEBUG -static -static-libgcc -static-libstdc++ -mwindows -static -static-libgcc -static-libstdc++ -Wl,--whole-archive CMakeFiles/ChildAgent.dir/objects.a -Wl,--no-whole-archive -o ChildAgent.exe -Wl,--out-implib,libChildAgent.dll.a -Wl,--major-image-version,0,--minor-image-version,0 @CMakeFiles/ChildAgent.dir/linkLibs.rsp
