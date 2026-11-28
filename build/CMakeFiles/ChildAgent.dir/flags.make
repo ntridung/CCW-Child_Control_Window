@@ -4,7 +4,7 @@
 # compile CXX with /usr/bin/x86_64-w64-mingw32-g++
 CXX_DEFINES = -DUNICODE -D_UNICODE
 
-CXX_INCLUDES = 
+CXX_INCLUDES = @CMakeFiles/ChildAgent.dir/includes_CXX.rsp
 
 CXX_FLAGS = -std=gnu++20
 

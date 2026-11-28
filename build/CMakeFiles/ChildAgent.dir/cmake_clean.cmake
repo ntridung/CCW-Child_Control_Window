@@ -1,4 +1,6 @@
 file(REMOVE_RECURSE
+  "CMakeFiles/ChildAgent.dir/src/ProcessBlocker.cpp.obj"
+  "CMakeFiles/ChildAgent.dir/src/ProcessBlocker.cpp.obj.d"
   "CMakeFiles/ChildAgent.dir/src/main.cpp.obj"
   "CMakeFiles/ChildAgent.dir/src/main.cpp.obj.d"
   "ChildAgent.exe"

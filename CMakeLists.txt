@@ -4,7 +4,8 @@ project(ChildAgent_Win CXX)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-add_executable(ChildAgent src/main.cpp)
+include_directories(include)
+add_executable(ChildAgent src/main.cpp src/ProcessBlocker.cpp)
 
 # Link các thư viện Win32 API cần thiết cho bảo mật và mạng
 if(WIN32)

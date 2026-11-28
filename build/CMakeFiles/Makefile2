@@ -85,12 +85,12 @@ clean: CMakeFiles/ChildAgent.dir/clean
 CMakeFiles/ChildAgent.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ChildAgent.dir/build.make CMakeFiles/ChildAgent.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ChildAgent.dir/build.make CMakeFiles/ChildAgent.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/donosama/CODE/MMT/CCW/build/CMakeFiles --progress-num=1,2 "Built target ChildAgent"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/donosama/CODE/MMT/CCW/build/CMakeFiles --progress-num=1,2,3 "Built target ChildAgent"
 .PHONY : CMakeFiles/ChildAgent.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/ChildAgent.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/donosama/CODE/MMT/CCW/build/CMakeFiles 2
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/donosama/CODE/MMT/CCW/build/CMakeFiles 3
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/ChildAgent.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /home/donosama/CODE/MMT/CCW/build/CMakeFiles 0
 .PHONY : CMakeFiles/ChildAgent.dir/rule
@@ -102,7 +102,7 @@ ChildAgent: CMakeFiles/ChildAgent.dir/rule
 # codegen rule for target.
 CMakeFiles/ChildAgent.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ChildAgent.dir/build.make CMakeFiles/ChildAgent.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/donosama/CODE/MMT/CCW/build/CMakeFiles --progress-num=1,2 "Finished codegen for target ChildAgent"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/donosama/CODE/MMT/CCW/build/CMakeFiles --progress-num=1,2,3 "Finished codegen for target ChildAgent"
 .PHONY : CMakeFiles/ChildAgent.dir/codegen
 
 # clean rule for target.

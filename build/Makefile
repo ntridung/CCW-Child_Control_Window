@@ -129,6 +129,30 @@ ChildAgent/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ChildAgent.dir/build.make CMakeFiles/ChildAgent.dir/build
 .PHONY : ChildAgent/fast
 
+src/ProcessBlocker.obj: src/ProcessBlocker.cpp.obj
+.PHONY : src/ProcessBlocker.obj
+
+# target to build an object file
+src/ProcessBlocker.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ChildAgent.dir/build.make CMakeFiles/ChildAgent.dir/src/ProcessBlocker.cpp.obj
+.PHONY : src/ProcessBlocker.cpp.obj
+
+src/ProcessBlocker.i: src/ProcessBlocker.cpp.i
+.PHONY : src/ProcessBlocker.i
+
+# target to preprocess a source file
+src/ProcessBlocker.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ChildAgent.dir/build.make CMakeFiles/ChildAgent.dir/src/ProcessBlocker.cpp.i
+.PHONY : src/ProcessBlocker.cpp.i
+
+src/ProcessBlocker.s: src/ProcessBlocker.cpp.s
+.PHONY : src/ProcessBlocker.s
+
+# target to generate assembly for a file
+src/ProcessBlocker.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ChildAgent.dir/build.make CMakeFiles/ChildAgent.dir/src/ProcessBlocker.cpp.s
+.PHONY : src/ProcessBlocker.cpp.s
+
 src/main.obj: src/main.cpp.obj
 .PHONY : src/main.obj
 
@@ -162,6 +186,9 @@ help:
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
 	@echo "... ChildAgent"
+	@echo "... src/ProcessBlocker.obj"
+	@echo "... src/ProcessBlocker.i"
+	@echo "... src/ProcessBlocker.s"
 	@echo "... src/main.obj"
 	@echo "... src/main.i"
 	@echo "... src/main.s"
